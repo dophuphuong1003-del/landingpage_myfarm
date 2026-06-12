@@ -132,10 +132,10 @@ input[type=date]:focus{outline:none;border-color:var(--brand)}
 
       <span class="lbl">1 · Chọn set</span>
       <div class="sets">
-        <div class="set"><span class="star">Đáng tiền nhất</span><input type="radio" name="set" id="s1k" data-list="349000" data-final="314100" data-unit="set" data-name="Combo 1kg (2 hộp)" checked><label for="s1k"><div class="w">1kg · 2 hộp</div><div class="p">349k</div><div class="t">cả nhà / cty</div></label></div>
-        <div class="set"><input type="radio" name="set" id="s500" data-list="219000" data-final="197100" data-unit="set" data-name="Set 500g"><label for="s500"><div class="w">500g</div><div class="p">219k</div><div class="t">1 hộp</div></label></div>
-        <div class="set"><input type="radio" name="set" id="s250" data-list="119000" data-final="107100" data-unit="set" data-name="Set 250g"><label for="s250"><div class="w">250g</div><div class="p">119k</div><div class="t">ăn thử</div></label></div>
-        <div class="set"><input type="radio" name="set" id="str" data-list="77000" data-final="70000" data-unit="kg" data-name="Nguyên trái"><label for="str"><div class="w">Nguyên trái</div><div class="p">77k</div><div class="t">/ kg</div></label></div>
+        <div class="set"><span class="star">Đáng tiền nhất</span><input type="radio" name="set" id="s1k" data-list="332000" data-final="299000" data-unit="set" data-name="Combo 1kg (2 hộp)" checked><label for="s1k"><div class="w">1kg · 2 hộp</div><div class="p">299k</div><div class="t">cả nhà / cty</div></label></div>
+        <div class="set"><input type="radio" name="set" id="s500" data-list="210000" data-final="189000" data-unit="set" data-name="Set 500g"><label for="s500"><div class="w">500g</div><div class="p">189k</div><div class="t">1 hộp</div></label></div>
+        <div class="set"><input type="radio" name="set" id="s250" data-list="121000" data-final="109000" data-unit="set" data-name="Set 250g"><label for="s250"><div class="w">250g</div><div class="p">109k</div><div class="t">ăn thử</div></label></div>
+        <div class="set"><input type="radio" name="set" id="str" data-list="70000" data-final="70000" data-unit="kg" data-name="Nguyên trái"><label for="str"><div class="w">Nguyên trái</div><div class="p">70k</div><div class="t">/ kg</div></label></div>
       </div>
 
       <span class="lbl">2 · Số lượng <span id="qty-unit" style="color:var(--ink-soft);font-weight:500">(set)</span></span>
@@ -153,8 +153,8 @@ input[type=date]:focus{outline:none;border-color:var(--brand)}
       <p style="font-size:12px;color:var(--ink-soft);margin-top:6px">📦 Muốn mua <b>nhiều loại</b> cùng lúc? Nhắn ghi chú hoặc <a href="https://zalo.me/0397459910" style="color:var(--brand);font-weight:600">liên hệ My Farm</a> để được báo giá riêng.</p>
 
       <div class="pricebox">
-        <div><div class="pk">Thành tiền (đã giảm 10%)</div><div class="psub"><s id="subtotal">349.000đ</s> · tiết kiệm <span id="save">34.900đ</span></div></div>
-        <div class="v" id="total">314.100đ</div>
+        <div><div class="pk" id="pk">Thành tiền (đã giảm 10%)</div><div class="psub" id="psub"><s id="subtotal">332.000đ</s> · tiết kiệm <span id="save">33.000đ</span></div></div>
+        <div class="v" id="total">299.000đ</div>
       </div>
       <div class="draw-hint" id="draw-hint" style="display:none">🎁 Đơn này đủ điều kiện nhận <b>1 mã dự thưởng</b> quay số tuần!</div>
       <p class="shipnote">* Giá chưa gồm phí ship — My Farm báo phí riêng khi xác nhận đơn.</p>
@@ -210,6 +210,9 @@ function refresh(){
   $("total").textContent=fmt(c.fin);
   $("qty-unit").textContent = c.s.unit==="kg" ? "(kg)" : "(set)";
   $("draw-hint").style.display = c.sub>=500000 ? "block" : "none";
+  var hasDisc = c.save>0;
+  $("psub").style.display = hasDisc ? "block" : "none";
+  $("pk").textContent = hasDisc ? "Thành tiền (đã giảm 10%)" : "Thành tiền";
 }
 document.querySelectorAll('input[name=set]').forEach(function(r){r.addEventListener("change",refresh);});
 $("plus").addEventListener("click",function(){$("f-qty").value=qty()+1;refresh();});
